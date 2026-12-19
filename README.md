@@ -127,7 +127,8 @@ Every setting is checked strictly at start (IPv4 octets 0-255, prefix 0-32, port
 `LISTEN_ADDRS` and `SITE_CLIENTS`); the container exits with status 1 naming every bad item. Secrets must not contain `"`, `\`, `$`, `{`, `}`, `#` or a newline;
 `openssl rand -hex 16` gives a safe one. `clients.conf` and `listen.conf` are generated at start; the secrets are written
 as `$ENV{...}` references, never as values. `entra-auth` runs with `FAIL_LIMIT_IP=0` (every request comes from
-127.0.0.1, so only per-user bans make sense) and an empty `CLIENT_IP_HEADER` (it uses the peer address).
+127.0.0.1, so only per-user bans make sense), `FAIL_LIMIT=8` (8 wrong passwords for one user within 10 minutes ban that
+user for 15 minutes; kept below Entra's smart lockout threshold of 10) and an empty `CLIENT_IP_HEADER` (it uses the peer address).
 
 Updating: `docker compose pull && docker compose up -d`.
 
