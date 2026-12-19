@@ -53,6 +53,10 @@ services:
       # IP would lock out every login at once: only per-user bans are wanted.
       LISTEN: 127.0.0.1:5002
       FAIL_LIMIT_IP: "0"
+      # Per-user wrong passwords within FAIL_WINDOW (10m) before a 15m ban. Above the default 5 so a guest
+      # retrying on a few devices is not locked out, and below Entra's smart lockout threshold (10) so the
+      # ban stops a guessing run here before Entra locks the account everywhere.
+      FAIL_LIMIT: "8"
       # Empty: use the peer address, instead of warning every minute about a missing X-Real-IP header.
       CLIENT_IP_HEADER: ""
     volumes:
